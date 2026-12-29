@@ -1,0 +1,18 @@
+﻿term_en,type,rule,target,note
+Jalrekha,brand,keep_latin,Jalrekha,பெயரை மாற்ற வேண்டாம்.
+ferry,noun,translate,படகு,இந்தத் திட்டத்தில் ஒரே சொல்.
+jetty,noun,translate,படகுத்துறை,பயணிகள் ஏறும் இடம்; Jetty 2 போன்ற பெயர்ப் பலகை அடையாளங்களை Latin-ல் வைத்திருக்கவும்.
+ghat,noun,translate,படித்துறை,இடப்பெயர் placeholder மாற்றப்படாது.
+ticket counter,noun,translate,டிக்கெட் கவுண்டர்,பயணிகள் அறிந்த எளிய சொல்.
+monthly pass,noun,translate,மாதாந்திர பயண அட்டை,மாதப் பயண அனுமதி.
+hold,noun,transliterate,இருக்கைப் பதிவு|பதிவு,இருக்கை தற்காலிகமாக ஒதுக்கப்பட்ட நிலை; கைப்பிடி என்ற பொருள் அல்ல.
+fog,noun,translate,மூடுபனி,தாமதத்திற்கான காரணம்.
+two-wheeler,noun,translate,இருசக்கர வாகனம்|இருசக்கர வாகனங்கள்,மிதிவண்டியிலிருந்து வேறுபடுத்தவும்.
+bicycle,noun,translate,மிதிவண்டி|மிதிவண்டிகள்,இருசக்கர மோட்டார் வாகனம் அல்ல.
+crew,noun,translate,படகுப் பணியாளர்கள்,படகில் பணிபுரியும் குழு.
+railing,noun,translate,தடுப்புக் கம்பி,படகின் ஓரப் பாதுகாப்புத் தடுப்பு.
+student concession,noun,translate,மாணவர் கட்டணச் சலுகை,சலுகை கிடையாது/செல்லாது எனத் தெளிவாகக் குறிப்பிடவும்.
+cancelled,status,translate,ரத்து,ஒரு புறப்பாடு இயங்காது.
+delayed,status,translate,தாமதம்,ரத்து என்பதுடன் குழப்ப வேண்டாம்.
+timetable,noun,translate,நேர அட்டவணை,படகு நேரங்கள்.
+UPI,payment,keep_latin,UPI,அதே எழுத்துரு.

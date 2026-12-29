@@ -1,0 +1,16 @@
+﻿template_id,error_category,severity,what_changed,back_translation,meaning_match
+DLY-01,wrong meaning,critical,ரத்து என்று வந்த AI சொற்றொடர் தாமதம் என்ற பொருளை மாற்றியது; தாமதமாகும் எனத் திருத்தப்பட்டது.,,pending independent review
+DLY-03,no mistake,none,புறப்படும் நேரமும் தாமதத்தின் பொருளும் சரியாக உள்ளன; இயல்பான சொற்றொடர் மட்டும் செம்மைப்படுத்தப்பட்டது.,,pending independent review
+SUS-02,wrong meaning,critical,ரத்து என்பதை தாமதம் என AI மாற்றியது; ரத்து என்ற தெளிவான அறிவிப்பாகத் திருத்தப்பட்டது.,,pending independent review
+SUS-05,too formal,minor,சேவை மீண்டும் தொடங்கும் தகவலைச் சுருக்கமாகவும் பயணிகளுக்கு இயல்பாகவும் மாற்றியது.,,pending independent review
+RST-02,wrong word,major,"இருசக்கர வாகனத் தடை தெளிவாக இருக்க அனுமதி இல்லை எனத் திருத்தி, மிதிவண்டி/இருசக்கர வேறுபாட்டை வைத்தது.",,pending independent review
+RST-03,wrong word,major,புதிய pier என்பது புதிய படகுத்துறை; படகில் ஏறும் செயலைத் தெளிவுபடுத்தியது.,,pending independent review
+HLD-02,too long,minor,இருக்கைப் பிடிப்பு மற்றும் காலக்கெடு சுருக்கமாகத் தெளிவுபடுத்தப்பட்டது.,,pending independent review
+HLD-04,wrong word,minor,hold-ஐப் பணம் செலுத்திய இருக்கைப் பதிவு என இயல்பாக்கியது; SMS காட்ட வேண்டிய செயல் தெளிவாக்கப்பட்டது.,,pending independent review
+PAS-01,wrong word,minor,"பயண அட்டை என்ற சொல்லைத் தொடர்ந்து பயன்படுத்தி, காலாவதி தேதியைத் தெளிவுபடுத்தியது.",,pending independent review
+PAS-02,locale,major,இந்திய நாணயக் குறியீடு ₹ பயன்படுத்தப்பட்டது; ரூ. வடிவம் மாற்றப்பட்டது.,,pending independent review
+FAR-02,too long,minor,"கட்டணத் தகவலைச் சுருக்கி, ₹12 வடிவத்தைப் பயன்படுத்தியது.",,pending independent review
+FAR-03,wrong word,major,மாணவர் சலுகை மற்றும் முழுக் கட்டணம் பொருளைத் துல்லியமாக்கியது.,,pending independent review
+LST-02,too formal,minor,தேடலைத் தொடர்வதும் SMS அனுப்புவதும் எளிய தமிழில் கூறப்பட்டது.,,pending independent review
+TMT-01,wrong word,minor,தொடங்கும் நேர அட்டவணை என்ற பொருளைத் தெளிவுபடுத்தியது.,,pending independent review
+SAF-03,wrong word,minor,railing-க்கு தடுப்புக் கம்பி எனச் சூழலுக்கு ஏற்ற சொல் பயன்படுத்தப்பட்டது.,,pending independent review

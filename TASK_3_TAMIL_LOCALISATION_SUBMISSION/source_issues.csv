@@ -1,0 +1,9 @@
+﻿file,row,problem,proposed_fix
+source/sms_templates_en.csv,SVC-01,Placeholder {ghat_nmae} appears misspelled and inconsistent with {ghat}.,Correct placeholder to {ghat} after confirming upstream variable name; not in selected 15.
+source/sms_templates_en.csv,SVC-02,Malformed placeholder `{time.` lacks closing brace and placeholder name is incomplete.,Confirm intended variable and repair to `{time}`; not in selected 15.
+source/sms_templates_en.csv,SUS-03,“It has been cancelled” does not identify the departure or route.,Add route/departure context if available; otherwise retain only when sent in a clearly identified thread.
+source/glossary.csv,jetty,Duplicate jetty rows conflict: translate versus keep_latin.,Use Tamil படகுத்துறை for generic word; preserve official sign label such as Jetty 2.
+source/glossary.csv,Life jacket ,Duplicate life jacket row has trailing whitespace and differs from transliterated entry.,Normalise term to “life jacket” and use one approved Tamil term.
+source/glossary.csv,monthly pass,Hindi suggestion “मासिक उत्तीर्ण” is not a suitable Tamil target and is semantically misleading if copied.,Use Tamil மாதாந்திர பயண அட்டை.
+source/glossary.csv,hold,Hindi suggestion does not establish a Tamil term and hold has multiple meanings.,Use context-specific Tamil இருக்கைப் பதிவு for a seat hold.
+source/glossary.csv,ferry,Hindi suggestion cannot be used as a Tamil term.,Use one consistent Tamil term படகு.

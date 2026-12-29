@@ -1,0 +1,16 @@
+﻿template_id,category,priority,text_en,placeholders
+DLY-01,delay,high,Jalrekha: The {time} ferry on {route_code} from {ghat} is delayed by {minutes} min due to fog. Sorry for the wait.,{time}|{route_code}|{ghat}|{minutes}
+DLY-03,delay,high,Jalrekha: {vessel} is running late. The {time} ferry from {ghat} will now leave at {new_time}.,{vessel}|{time}|{ghat}|{new_time}
+SUS-02,suspension,high,Jalrekha: The {time} ferry from {ghat} is cancelled today. Your ticket is valid on the next ferry.,{time}|{ghat}
+SUS-05,suspension,normal,Jalrekha: Service on {route_code} will restart on {date} from {time}. Thank you for your patience.,{route_code}|{date}|{time}
+RST-02,restriction,normal,Jalrekha: Bicycles only on the {time} ferry from {ghat}. No two-wheelers on this trip.,{time}|{ghat}
+RST-03,restriction,normal,Jalrekha: Please board {route_code} from the new pier at {ghat} until {date}.,{route_code}|{ghat}|{date}
+HLD-02,hold,high,Jalrekha: Your hold {hold_code} ends in 10 min. Pay at the ticket counter or by UPI to keep your seats.,{hold_code}
+HLD-04,hold,normal,Jalrekha: Hold {hold_code} is paid. Show this SMS at the jetty before {time}.,{hold_code}|{time}
+PAS-01,pass,normal,Jalrekha: Your monthly pass {pass_id} expires on {date}. Renew it at any ticket counter.,{pass_id}|{date}
+PAS-02,pass,normal,Jalrekha: Monthly pass {pass_id} renewed till {date}. Amount paid: Rs {amount}.,{pass_id}|{date}|{amount}
+FAR-02,fare,normal,Jalrekha: Your ticket on {route_code} costs Rs 12. Pay at the counter or by UPI.,{route_code}
+FAR-03,fare,normal,Jalrekha: The student concession is not valid on Sundays and holidays. Full fare applies on {date}.,{date}
+LST-02,lost_found,low,Jalrekha: We have not found your lost item yet. We will keep looking for {count} days and send you an SMS.,{count}
+TMT-01,timetable,normal,Jalrekha: The winter timetable starts on {date}. First ferry from {ghat} at {time}.,{date}|{ghat}|{time}
+SAF-03,safety,low,Jalrekha: Please do not stand near the railing. Follow the crew's instructions at all times.,
