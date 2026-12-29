@@ -1,0 +1,17 @@
+[Unit]
+Description=kathavan-api
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kathavan
+Group=kathavan
+EnvironmentFile=/etc/kathavan/app.env
+WorkingDirectory=/opt/kathavan-api/current
+ExecStart=/usr/bin/python3.10 -m kathavan_api --workers ${WEB_CONCURRENCY}
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

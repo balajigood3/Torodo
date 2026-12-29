@@ -1,0 +1,16 @@
+[Unit]
+Description=Kathavan transcoder workers
+After=network-online.target
+
+[Service]
+User=kathavan
+Group=kathavan
+EnvironmentFile=/etc/kathavan/transcoder.env
+ExecStart=/opt/transcoder/bin/worker --workers ${TX_WORKERS}
+Restart=always
+RestartSec=10
+MemoryMax={{ MEMORY_MAX }}
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+{
+  "packages": {
+    "openssh-server": "1:8.9p1-3ubuntu0.11",
+    "openssl": "3.0.2-0ubuntu1.19",
+    "chrony": "4.2-2ubuntu2",
+    "unattended-upgrades": "2.8ubuntu1",
+    "prometheus-node-exporter": "1.3.1-1ubuntu0.22.04.2",
+    "rsyslog": "8.2112.0-2ubuntu2.2",
+    "curl": "7.81.0-1ubuntu1.20"
+  }
+}

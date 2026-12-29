@@ -1,0 +1,78 @@
+id,host,section,key,current,desired,class,decision,reason,evidence
+DR-001,api-01,users,sanjib,"{'uid': 1104, 'groups': ['adm', 'sudo'], 'shell': '/bin/bash'}",absent,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-002,api-01,sshd,MaxAuthTries,6,3,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-003,api-01,sshd,X11Forwarding,yes,no,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-004,api-02,users,sanjib,"{'uid': 1104, 'groups': ['adm', 'sudo'], 'shell': '/bin/bash'}",absent,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-005,api-02,cron,kathavan: */15 * * * * /opt/feed-sync/bin/sync --all >> /var/log/feed-sync/sync.log 2>&1,*/15 * * * * /opt/feed-sync/bin/sync --all >> /var/log/feed-sync/sync.log 2>&1,absent,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,"OPS-NOTES.md 2026-10-20, 2026-11-03"
+DR-006,api-02,cron,kathavan: 30 2 * * * /opt/feed-sync/bin/prune --days 30,30 2 * * * /opt/feed-sync/bin/prune --days 30,absent,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,"OPS-NOTES.md 2026-10-20, 2026-11-03"
+DR-007,api-02,env,app.env: UPSTREAM_TIMEOUT_S,30,10,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,"OPS-NOTES.md 2026-10-20, 2026-11-03"
+DR-008,api-02,files,nginx/kathavan.conf,sha256:9c76fe06ee46,from templates/nginx-api.conf.tmpl,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,"OPS-NOTES.md 2026-10-20, 2026-11-03"
+DR-009,api-03,timezone,timezone,Asia/Kolkata,Etc/UTC,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md role section; OPS-NOTES.md
+DR-010,api-03,env,app.env: LOG_LEVEL,debug,info,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,"OPS-NOTES.md 2026-10-02, 2026-10-09"
+DR-011,api-04,users,kathavan,{'shell': '/bin/bash'},{'shell': '/usr/sbin/nologin'},security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-012,api-04,env,app.env: FEATURE_NEW_PLAYER,false,true,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,OPS-NOTES.md 2026-11-20
+DR-013,api-04,files,systemd/kathavan-api.service,sha256:c16bed831e12,from templates/kathavan-api.service.tmpl,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md role section; OPS-NOTES.md
+DR-014,bastion-01,packages,openssh-server,1:8.9p1-3ubuntu0.6,1:8.9p1-3ubuntu0.11,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-015,bastion-01,users,sanjib,"{'uid': 1104, 'groups': ['adm', 'sudo'], 'shell': '/bin/bash'}",absent,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-016,feed-01,packages,prometheus-node-exporter,None,1.3.1-1ubuntu0.22.04.2,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-017,feed-01,services,chrony,stopped,running,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-018,feed-01,services,prometheus-node-exporter,None,running,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-019,legacy-01,packages,telnetd,0.17-41.2build1,absent,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 4
+DR-020,legacy-01,sshd,PermitRootLogin,yes,no,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 4
+DR-021,tx-01,users,vendor-tmp,"{'uid': 1205, 'groups': ['sudo'], 'shell': '/bin/bash'}",absent,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,"OPS-NOTES.md 2026-09-22, 2026-10-15 contract end"
+DR-022,tx-01,sysctl,vm.swappiness,10,60,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md role section; OPS-NOTES.md
+DR-023,tx-02,packages,openssl,3.0.2-0ubuntu1.16,3.0.2-0ubuntu1.19,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-024,tx-02,users,vendor-tmp,"{'uid': 1205, 'groups': ['sudo'], 'shell': '/bin/bash'}",absent,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,"OPS-NOTES.md 2026-09-22, 2026-10-15 contract end"
+DR-025,tx-02,sysctl,vm.swappiness,10,60,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md role section; OPS-NOTES.md
+DR-026,tx-02,env,transcoder.env: TX_WORKERS,8,3,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,"OPS-NOTES.md 2026-09-03, 2026-09-05"
+DR-027,tx-03,packages,openssl,3.0.2-0ubuntu1.16,3.0.2-0ubuntu1.19,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-028,tx-03,sshd,PasswordAuthentication,yes,no,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-029,tx-04,sysctl,kernel.randomize_va_space,0,2,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-030,tx-04,sysctl,vm.swappiness,10,60,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md role section; OPS-NOTES.md
+DR-031,tx-05,timezone,timezone,Asia/Kolkata,Etc/UTC,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md role section; OPS-NOTES.md
+DR-032,tx-05,packages,unattended-upgrades,None,2.8ubuntu1,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-033,tx-05,services,unattended-upgrades,None,running,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-034,tx-05,env,transcoder.env: TX_TMP_DIR,/tmp/tx,/var/lib/transcoder/tmp,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,"OPS-NOTES.md 2026-11-06, 2026-11-08"
+DR-035,web-01,sysctl,net.ipv4.tcp_syncookies,0,1,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-036,web-02,packages,apache2,2.4.52-1ubuntu4.12,absent,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-037,web-02,packages,openssl,3.0.2-0ubuntu1.16,3.0.2-0ubuntu1.19,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-038,web-02,services,apache2,running,absent,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-039,web-02,sshd,PasswordAuthentication,yes,no,security,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md section 1
+DR-040,web-02,files,nginx/kathavan-web.conf,sha256:f8d2b3fea24a,from templates/nginx-web.conf.tmpl,accidental,fix,Desired state restores the written baseline and/or reverses an expired temporary change.,BASELINE.md role section; OPS-NOTES.md
+DR-041,tx-04,inventory,cloud_tags.role,web,transcoder,inventory,fix,"Installed transcoder service, ffmpeg package, transcoder.env and transcoder systemd unit prove actual role.",snapshots/tx-04/services.txt; packages.txt; env/; files/systemd/
+DR-042,legacy-01,inventory,cloud_tags.role,api,legacy,inventory,fix,Ubuntu 20.04 focal and legacy-api service identify retiring v1 host; tag is not authoritative.,snapshots/legacy-01/facts.json; services.txt; files/systemd/legacy-api.service; BASELINE.md section 4
+DR-043,api-01,env,app.env: FEATURE_NEW_PLAYER,true,true,approved-change,keep,Feature became default for all API servers; only api-04 was not updated.,OPS-NOTES.md 2026-11-20
+DR-044,api-02,env,app.env: FEATURE_NEW_PLAYER,true,true,approved-change,keep,Feature became default for all API servers; only api-04 was not updated.,OPS-NOTES.md 2026-11-20
+DR-045,api-03,env,app.env: FEATURE_NEW_PLAYER,true,true,approved-change,keep,Feature became default for all API servers; only api-04 was not updated.,OPS-NOTES.md 2026-11-20
+DR-046,api-04,env,app.env: FEATURE_NEW_PLAYER,false,true,approved-change,keep,Feature became default for all API servers; only api-04 was not updated.,OPS-NOTES.md 2026-11-20
+DR-047,web-01,files,nginx/kathavan-web.conf,TLS profile differs by host,approved TLS 1.2/1.3 + HSTS,approved-change,keep,web-01 contains the approved TLS configuration; web-02 must converge to it.,OPS-NOTES.md 2026-11-12
+DR-048,web-02,files,nginx/kathavan-web.conf,TLS profile differs by host,approved TLS 1.2/1.3 + HSTS,approved-change,fix,web-01 contains the approved TLS configuration; web-02 must converge to it.,OPS-NOTES.md 2026-11-12
+DR-049,bastion-01,sshd,AllowTcpForwarding,yes,yes,allowed-difference,keep,Bastion is the only approved SSH forwarding host.,BASELINE.md section 3
+DR-050,legacy-01,timezone,timezone,Asia/Kolkata,Asia/Kolkata,allowed-difference,keep,Daily legacy report cron is written in IST; preserve until retirement.,BASELINE.md section 4
+DR-051,legacy-01,env,app.env (all legacy application keys),current v1 values,unchanged,allowed-difference,keep,Legacy application settings are explicitly excluded from changes.,BASELINE.md section 4
+DR-052,legacy-01,files,nginx/legacy.conf and systemd/legacy-api.service,current v1 files,unchanged,allowed-difference,keep,Do not change legacy site or unit before retirement.,BASELINE.md section 4
+DR-053,legacy-01,cron,kathavan,daily report in IST,unchanged,allowed-difference,keep,Legacy report cron must remain unchanged.,BASELINE.md section 4
+DR-054,api-01,vars,DB_POOL_SIZE,fact-derived,8,allowed-difference,keep,Computed from cpu_count using the baseline sizing formula.,BASELINE.md API role sizing; scripts/gen_host_vars.py
+DR-055,api-01,vars,WEB_CONCURRENCY,fact-derived,9,allowed-difference,keep,Computed from cpu_count using the baseline sizing formula.,BASELINE.md API role sizing; scripts/gen_host_vars.py
+DR-056,api-02,vars,DB_POOL_SIZE,fact-derived,8,allowed-difference,keep,Computed from cpu_count using the baseline sizing formula.,BASELINE.md API role sizing; scripts/gen_host_vars.py
+DR-057,api-02,vars,WEB_CONCURRENCY,fact-derived,9,allowed-difference,keep,Computed from cpu_count using the baseline sizing formula.,BASELINE.md API role sizing; scripts/gen_host_vars.py
+DR-058,api-03,vars,DB_POOL_SIZE,fact-derived,8,allowed-difference,keep,Computed from cpu_count using the baseline sizing formula.,BASELINE.md API role sizing; scripts/gen_host_vars.py
+DR-059,api-03,vars,WEB_CONCURRENCY,fact-derived,9,allowed-difference,keep,Computed from cpu_count using the baseline sizing formula.,BASELINE.md API role sizing; scripts/gen_host_vars.py
+DR-060,api-04,vars,DB_POOL_SIZE,fact-derived,16,allowed-difference,keep,Computed from cpu_count using the baseline sizing formula.,BASELINE.md API role sizing; scripts/gen_host_vars.py
+DR-061,api-04,vars,WEB_CONCURRENCY,fact-derived,17,allowed-difference,keep,Computed from cpu_count using the baseline sizing formula.,BASELINE.md API role sizing; scripts/gen_host_vars.py
+DR-062,tx-01,vars,TX_WORKERS,fact-derived,3,allowed-difference,keep,Computed from cpu_count and memory_gb using the baseline sizing formula.,BASELINE.md transcoder role sizing; scripts/gen_host_vars.py
+DR-063,tx-01,vars,MEMORY_MAX,fact-derived,6G,allowed-difference,keep,Computed from cpu_count and memory_gb using the baseline sizing formula.,BASELINE.md transcoder role sizing; scripts/gen_host_vars.py
+DR-064,tx-02,vars,TX_WORKERS,fact-derived,3,allowed-difference,keep,Computed from cpu_count and memory_gb using the baseline sizing formula.,BASELINE.md transcoder role sizing; scripts/gen_host_vars.py
+DR-065,tx-02,vars,MEMORY_MAX,fact-derived,6G,allowed-difference,keep,Computed from cpu_count and memory_gb using the baseline sizing formula.,BASELINE.md transcoder role sizing; scripts/gen_host_vars.py
+DR-066,tx-03,vars,TX_WORKERS,fact-derived,3,allowed-difference,keep,Computed from cpu_count and memory_gb using the baseline sizing formula.,BASELINE.md transcoder role sizing; scripts/gen_host_vars.py
+DR-067,tx-03,vars,MEMORY_MAX,fact-derived,6G,allowed-difference,keep,Computed from cpu_count and memory_gb using the baseline sizing formula.,BASELINE.md transcoder role sizing; scripts/gen_host_vars.py
+DR-068,tx-04,vars,TX_WORKERS,fact-derived,7,allowed-difference,keep,Computed from cpu_count and memory_gb using the baseline sizing formula.,BASELINE.md transcoder role sizing; scripts/gen_host_vars.py
+DR-069,tx-04,vars,MEMORY_MAX,fact-derived,14G,allowed-difference,keep,Computed from cpu_count and memory_gb using the baseline sizing formula.,BASELINE.md transcoder role sizing; scripts/gen_host_vars.py
+DR-070,tx-05,vars,TX_WORKERS,fact-derived,7,allowed-difference,keep,Computed from cpu_count and memory_gb using the baseline sizing formula.,BASELINE.md transcoder role sizing; scripts/gen_host_vars.py
+DR-071,tx-05,vars,MEMORY_MAX,fact-derived,14G,allowed-difference,keep,Computed from cpu_count and memory_gb using the baseline sizing formula.,BASELINE.md transcoder role sizing; scripts/gen_host_vars.py
+DR-072,api-01,env,app.env: SEARCH_CACHE_TTL_S,120,owner decision,unknown,ask-owner,Search-cache TTL is absent from the baseline; confirm application ownership and intended value.,snapshot evidence; not specified by BASELINE.md or OPS-NOTES.md
+DR-073,api-03,packages,tmux,3.2a-4ubuntu0.2,absent or approved,unknown,ask-owner,Unlisted utility package; do not remove without owner confirmation.,snapshot evidence; not specified by BASELINE.md or OPS-NOTES.md
+DR-074,feed-01,packages,ncdu,1.15.1-1,absent or approved,unknown,ask-owner,Unlisted diagnostic utility; confirm whether retained for operations.,snapshot evidence; not specified by BASELINE.md or OPS-NOTES.md
+DR-075,tx-04,packages,strace,5.16-0ubuntu3,absent or approved,unknown,ask-owner,Unlisted diagnostic utility; confirm whether retained for incident response.,snapshot evidence; not specified by BASELINE.md or OPS-NOTES.md
+DR-076,tx-04,packages,tcpdump,4.99.1-3ubuntu0.2,absent or approved,unknown,ask-owner,Unlisted packet-capture utility; confirm security approval and operational need.,snapshot evidence; not specified by BASELINE.md or OPS-NOTES.md
+DR-077,legacy-01,packages,mailutils,1:3.7-2.1,owner decision,unknown,ask-owner,Legacy-only extra package may support v1 reporting; baseline section 4 freezes non-security application dependencies.,snapshot evidence; not specified by BASELINE.md or OPS-NOTES.md

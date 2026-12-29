@@ -1,0 +1,73 @@
+{
+  "hosts": {
+    "api-01": [
+      "all",
+      "jammy",
+      "api"
+    ],
+    "api-02": [
+      "all",
+      "jammy",
+      "api"
+    ],
+    "api-03": [
+      "all",
+      "jammy",
+      "api"
+    ],
+    "api-04": [
+      "all",
+      "jammy",
+      "api"
+    ],
+    "bastion-01": [
+      "all",
+      "jammy",
+      "bastion"
+    ],
+    "feed-01": [
+      "all",
+      "jammy",
+      "feed"
+    ],
+    "legacy-01": [
+      "focal",
+      "legacy"
+    ],
+    "tx-01": [
+      "all",
+      "jammy",
+      "transcoder"
+    ],
+    "tx-02": [
+      "all",
+      "jammy",
+      "transcoder"
+    ],
+    "tx-03": [
+      "all",
+      "jammy",
+      "transcoder"
+    ],
+    "tx-04": [
+      "all",
+      "jammy",
+      "transcoder"
+    ],
+    "tx-05": [
+      "all",
+      "jammy",
+      "transcoder"
+    ],
+    "web-01": [
+      "all",
+      "jammy",
+      "web"
+    ],
+    "web-02": [
+      "all",
+      "jammy",
+      "web"
+    ]
+  }
+}

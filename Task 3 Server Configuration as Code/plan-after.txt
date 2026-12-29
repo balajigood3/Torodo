@@ -1,0 +1,44 @@
+
+api-01  (groups: all, jammy, api)
+    no changes
+
+api-02  (groups: all, jammy, api)
+    no changes
+
+api-03  (groups: all, jammy, api)
+    no changes
+
+api-04  (groups: all, jammy, api)
+    no changes
+
+bastion-01  (groups: all, jammy, bastion)
+    no changes
+
+feed-01  (groups: all, jammy, feed)
+    no changes
+
+legacy-01  (groups: focal, legacy)
+    no changes
+
+tx-01  (groups: all, jammy, transcoder)
+    no changes
+
+tx-02  (groups: all, jammy, transcoder)
+    no changes
+
+tx-03  (groups: all, jammy, transcoder)
+    no changes
+
+tx-04  (groups: all, jammy, transcoder)
+    no changes
+
+tx-05  (groups: all, jammy, transcoder)
+    no changes
+
+web-01  (groups: all, jammy, web)
+    no changes
+
+web-02  (groups: all, jammy, web)
+    no changes
+
+Plan: 0 to add, 0 to change, 0 to remove on 0 of 14 hosts. 339 unmanaged items (use --show-unmanaged to list them).

@@ -1,0 +1,16 @@
+{
+  "packages": {
+    "nginx": "1.18.0-6ubuntu14.5",
+    "apache2": "absent"
+  },
+  "services": {
+    "nginx": "running",
+    "apache2": "absent"
+  },
+  "sysctl": {
+    "net.core.somaxconn": "8192"
+  },
+  "files": {
+    "nginx/kathavan-web.conf": "nginx-web.conf.tmpl"
+  }
+}

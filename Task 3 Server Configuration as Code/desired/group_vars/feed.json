@@ -1,0 +1,28 @@
+{
+  "packages": {
+    "python3.10": "3.10.12-1~22.04.7"
+  },
+  "users": {
+    "kathavan": {
+      "uid": 1100,
+      "groups": [
+        "kathavan"
+      ],
+      "shell": "/usr/sbin/nologin"
+    }
+  },
+  "cron": {
+    "kathavan": [
+      "*/15 * * * * /opt/feed-sync/bin/sync --all >> /var/log/feed-sync/sync.log 2>&1",
+      "30 2 * * * /opt/feed-sync/bin/prune --days 30"
+    ]
+  },
+  "env": {
+    "feed.env": {
+      "FEED_LIST": "/etc/kathavan/feeds.list",
+      "FEED_PARALLEL": "4",
+      "LOG_LEVEL": "info",
+      "CATALOGUE_API": "http://api-internal.kathavan.internal"
+    }
+  }
+}

@@ -1,0 +1,2139 @@
+{
+  "summary": {
+    "hosts": 14,
+    "hosts_with_changes": 14,
+    "add": 4,
+    "change": 26,
+    "remove": 10,
+    "total_changes": 40,
+    "unmanaged": 339
+  },
+  "groups": {
+    "api-01": [
+      "all",
+      "jammy",
+      "api"
+    ],
+    "api-02": [
+      "all",
+      "jammy",
+      "api"
+    ],
+    "api-03": [
+      "all",
+      "jammy",
+      "api"
+    ],
+    "api-04": [
+      "all",
+      "jammy",
+      "api"
+    ],
+    "bastion-01": [
+      "all",
+      "jammy",
+      "bastion"
+    ],
+    "feed-01": [
+      "all",
+      "jammy",
+      "feed"
+    ],
+    "legacy-01": [
+      "focal",
+      "legacy"
+    ],
+    "tx-01": [
+      "all",
+      "jammy",
+      "transcoder"
+    ],
+    "tx-02": [
+      "all",
+      "jammy",
+      "transcoder"
+    ],
+    "tx-03": [
+      "all",
+      "jammy",
+      "transcoder"
+    ],
+    "tx-04": [
+      "all",
+      "jammy",
+      "transcoder"
+    ],
+    "tx-05": [
+      "all",
+      "jammy",
+      "transcoder"
+    ],
+    "web-01": [
+      "all",
+      "jammy",
+      "web"
+    ],
+    "web-02": [
+      "all",
+      "jammy",
+      "web"
+    ]
+  },
+  "items": [
+    {
+      "host": "api-01",
+      "section": "users",
+      "key": "sanjib",
+      "action": "remove",
+      "current": {
+        "uid": 1104,
+        "groups": [
+          "adm",
+          "sudo"
+        ],
+        "shell": "/bin/bash"
+      },
+      "desired": "absent"
+    },
+    {
+      "host": "api-01",
+      "section": "sshd",
+      "key": "MaxAuthTries",
+      "action": "change",
+      "current": "6",
+      "desired": "3"
+    },
+    {
+      "host": "api-01",
+      "section": "sshd",
+      "key": "X11Forwarding",
+      "action": "change",
+      "current": "yes",
+      "desired": "no"
+    },
+    {
+      "host": "api-02",
+      "section": "users",
+      "key": "sanjib",
+      "action": "remove",
+      "current": {
+        "uid": 1104,
+        "groups": [
+          "adm",
+          "sudo"
+        ],
+        "shell": "/bin/bash"
+      },
+      "desired": "absent"
+    },
+    {
+      "host": "api-02",
+      "section": "cron",
+      "key": "kathavan: */15 * * * * /opt/feed-sync/bin/sync --all >> /var/log/feed-sync/sync.log 2>&1",
+      "action": "remove",
+      "current": "*/15 * * * * /opt/feed-sync/bin/sync --all >> /var/log/feed-sync/sync.log 2>&1",
+      "desired": "absent"
+    },
+    {
+      "host": "api-02",
+      "section": "cron",
+      "key": "kathavan: 30 2 * * * /opt/feed-sync/bin/prune --days 30",
+      "action": "remove",
+      "current": "30 2 * * * /opt/feed-sync/bin/prune --days 30",
+      "desired": "absent"
+    },
+    {
+      "host": "api-02",
+      "section": "env",
+      "key": "app.env: UPSTREAM_TIMEOUT_S",
+      "action": "change",
+      "current": "30",
+      "desired": "10"
+    },
+    {
+      "host": "api-02",
+      "section": "files",
+      "key": "nginx/kathavan.conf",
+      "action": "change",
+      "current": "sha256:9c76fe06ee46",
+      "desired": "from templates/nginx-api.conf.tmpl"
+    },
+    {
+      "host": "api-03",
+      "section": "timezone",
+      "key": "timezone",
+      "action": "change",
+      "current": "Asia/Kolkata",
+      "desired": "Etc/UTC"
+    },
+    {
+      "host": "api-03",
+      "section": "env",
+      "key": "app.env: LOG_LEVEL",
+      "action": "change",
+      "current": "debug",
+      "desired": "info"
+    },
+    {
+      "host": "api-04",
+      "section": "users",
+      "key": "kathavan",
+      "action": "change",
+      "current": {
+        "shell": "/bin/bash"
+      },
+      "desired": {
+        "shell": "/usr/sbin/nologin"
+      }
+    },
+    {
+      "host": "api-04",
+      "section": "env",
+      "key": "app.env: FEATURE_NEW_PLAYER",
+      "action": "change",
+      "current": "false",
+      "desired": "true"
+    },
+    {
+      "host": "api-04",
+      "section": "files",
+      "key": "systemd/kathavan-api.service",
+      "action": "change",
+      "current": "sha256:c16bed831e12",
+      "desired": "from templates/kathavan-api.service.tmpl"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "openssh-server",
+      "action": "change",
+      "current": "1:8.9p1-3ubuntu0.6",
+      "desired": "1:8.9p1-3ubuntu0.11"
+    },
+    {
+      "host": "bastion-01",
+      "section": "users",
+      "key": "sanjib",
+      "action": "remove",
+      "current": {
+        "uid": 1104,
+        "groups": [
+          "adm",
+          "sudo"
+        ],
+        "shell": "/bin/bash"
+      },
+      "desired": "absent"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "prometheus-node-exporter",
+      "action": "add",
+      "current": null,
+      "desired": "1.3.1-1ubuntu0.22.04.2"
+    },
+    {
+      "host": "feed-01",
+      "section": "services",
+      "key": "chrony",
+      "action": "change",
+      "current": "stopped",
+      "desired": "running"
+    },
+    {
+      "host": "feed-01",
+      "section": "services",
+      "key": "prometheus-node-exporter",
+      "action": "add",
+      "current": null,
+      "desired": "running"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "telnetd",
+      "action": "remove",
+      "current": "0.17-41.2build1",
+      "desired": "absent"
+    },
+    {
+      "host": "legacy-01",
+      "section": "sshd",
+      "key": "PermitRootLogin",
+      "action": "change",
+      "current": "yes",
+      "desired": "no"
+    },
+    {
+      "host": "tx-01",
+      "section": "users",
+      "key": "vendor-tmp",
+      "action": "remove",
+      "current": {
+        "uid": 1205,
+        "groups": [
+          "sudo"
+        ],
+        "shell": "/bin/bash"
+      },
+      "desired": "absent"
+    },
+    {
+      "host": "tx-01",
+      "section": "sysctl",
+      "key": "vm.swappiness",
+      "action": "change",
+      "current": "10",
+      "desired": "60"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "openssl",
+      "action": "change",
+      "current": "3.0.2-0ubuntu1.16",
+      "desired": "3.0.2-0ubuntu1.19"
+    },
+    {
+      "host": "tx-02",
+      "section": "users",
+      "key": "vendor-tmp",
+      "action": "remove",
+      "current": {
+        "uid": 1205,
+        "groups": [
+          "sudo"
+        ],
+        "shell": "/bin/bash"
+      },
+      "desired": "absent"
+    },
+    {
+      "host": "tx-02",
+      "section": "sysctl",
+      "key": "vm.swappiness",
+      "action": "change",
+      "current": "10",
+      "desired": "60"
+    },
+    {
+      "host": "tx-02",
+      "section": "env",
+      "key": "transcoder.env: TX_WORKERS",
+      "action": "change",
+      "current": "8",
+      "desired": "3"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "openssl",
+      "action": "change",
+      "current": "3.0.2-0ubuntu1.16",
+      "desired": "3.0.2-0ubuntu1.19"
+    },
+    {
+      "host": "tx-03",
+      "section": "sshd",
+      "key": "PasswordAuthentication",
+      "action": "change",
+      "current": "yes",
+      "desired": "no"
+    },
+    {
+      "host": "tx-04",
+      "section": "sysctl",
+      "key": "kernel.randomize_va_space",
+      "action": "change",
+      "current": "0",
+      "desired": "2"
+    },
+    {
+      "host": "tx-04",
+      "section": "sysctl",
+      "key": "vm.swappiness",
+      "action": "change",
+      "current": "10",
+      "desired": "60"
+    },
+    {
+      "host": "tx-05",
+      "section": "timezone",
+      "key": "timezone",
+      "action": "change",
+      "current": "Asia/Kolkata",
+      "desired": "Etc/UTC"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "unattended-upgrades",
+      "action": "add",
+      "current": null,
+      "desired": "2.8ubuntu1"
+    },
+    {
+      "host": "tx-05",
+      "section": "services",
+      "key": "unattended-upgrades",
+      "action": "add",
+      "current": null,
+      "desired": "running"
+    },
+    {
+      "host": "tx-05",
+      "section": "env",
+      "key": "transcoder.env: TX_TMP_DIR",
+      "action": "change",
+      "current": "/tmp/tx",
+      "desired": "/var/lib/transcoder/tmp"
+    },
+    {
+      "host": "web-01",
+      "section": "sysctl",
+      "key": "net.ipv4.tcp_syncookies",
+      "action": "change",
+      "current": "0",
+      "desired": "1"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "apache2",
+      "action": "remove",
+      "current": "2.4.52-1ubuntu4.12",
+      "desired": "absent"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "openssl",
+      "action": "change",
+      "current": "3.0.2-0ubuntu1.16",
+      "desired": "3.0.2-0ubuntu1.19"
+    },
+    {
+      "host": "web-02",
+      "section": "services",
+      "key": "apache2",
+      "action": "remove",
+      "current": "running",
+      "desired": "absent"
+    },
+    {
+      "host": "web-02",
+      "section": "sshd",
+      "key": "PasswordAuthentication",
+      "action": "change",
+      "current": "yes",
+      "desired": "no"
+    },
+    {
+      "host": "web-02",
+      "section": "files",
+      "key": "nginx/kathavan-web.conf",
+      "action": "change",
+      "current": "sha256:f8d2b3fea24a",
+      "desired": "from templates/nginx-web.conf.tmpl"
+    }
+  ],
+  "unmanaged": [
+    {
+      "host": "api-01",
+      "section": "packages",
+      "key": "bash"
+    },
+    {
+      "host": "api-01",
+      "section": "packages",
+      "key": "ca-certificates"
+    },
+    {
+      "host": "api-01",
+      "section": "packages",
+      "key": "coreutils"
+    },
+    {
+      "host": "api-01",
+      "section": "packages",
+      "key": "cron"
+    },
+    {
+      "host": "api-01",
+      "section": "packages",
+      "key": "git"
+    },
+    {
+      "host": "api-01",
+      "section": "packages",
+      "key": "htop"
+    },
+    {
+      "host": "api-01",
+      "section": "packages",
+      "key": "iproute2"
+    },
+    {
+      "host": "api-01",
+      "section": "packages",
+      "key": "jq"
+    },
+    {
+      "host": "api-01",
+      "section": "packages",
+      "key": "less"
+    },
+    {
+      "host": "api-01",
+      "section": "packages",
+      "key": "logrotate"
+    },
+    {
+      "host": "api-01",
+      "section": "packages",
+      "key": "rsync"
+    },
+    {
+      "host": "api-01",
+      "section": "packages",
+      "key": "sudo"
+    },
+    {
+      "host": "api-01",
+      "section": "packages",
+      "key": "tzdata"
+    },
+    {
+      "host": "api-01",
+      "section": "packages",
+      "key": "vim-tiny"
+    },
+    {
+      "host": "api-01",
+      "section": "sshd",
+      "key": "Port"
+    },
+    {
+      "host": "api-01",
+      "section": "sshd",
+      "key": "KbdInteractiveAuthentication"
+    },
+    {
+      "host": "api-01",
+      "section": "sshd",
+      "key": "UsePAM"
+    },
+    {
+      "host": "api-01",
+      "section": "sshd",
+      "key": "PrintMotd"
+    },
+    {
+      "host": "api-01",
+      "section": "sshd",
+      "key": "AcceptEnv"
+    },
+    {
+      "host": "api-01",
+      "section": "sshd",
+      "key": "Subsystem"
+    },
+    {
+      "host": "api-01",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_forward"
+    },
+    {
+      "host": "api-01",
+      "section": "sysctl",
+      "key": "vm.swappiness"
+    },
+    {
+      "host": "api-01",
+      "section": "env",
+      "key": "app.env: SEARCH_CACHE_TTL_S"
+    },
+    {
+      "host": "api-02",
+      "section": "packages",
+      "key": "bash"
+    },
+    {
+      "host": "api-02",
+      "section": "packages",
+      "key": "ca-certificates"
+    },
+    {
+      "host": "api-02",
+      "section": "packages",
+      "key": "coreutils"
+    },
+    {
+      "host": "api-02",
+      "section": "packages",
+      "key": "cron"
+    },
+    {
+      "host": "api-02",
+      "section": "packages",
+      "key": "git"
+    },
+    {
+      "host": "api-02",
+      "section": "packages",
+      "key": "htop"
+    },
+    {
+      "host": "api-02",
+      "section": "packages",
+      "key": "iproute2"
+    },
+    {
+      "host": "api-02",
+      "section": "packages",
+      "key": "jq"
+    },
+    {
+      "host": "api-02",
+      "section": "packages",
+      "key": "less"
+    },
+    {
+      "host": "api-02",
+      "section": "packages",
+      "key": "logrotate"
+    },
+    {
+      "host": "api-02",
+      "section": "packages",
+      "key": "rsync"
+    },
+    {
+      "host": "api-02",
+      "section": "packages",
+      "key": "sudo"
+    },
+    {
+      "host": "api-02",
+      "section": "packages",
+      "key": "tzdata"
+    },
+    {
+      "host": "api-02",
+      "section": "packages",
+      "key": "vim-tiny"
+    },
+    {
+      "host": "api-02",
+      "section": "sshd",
+      "key": "Port"
+    },
+    {
+      "host": "api-02",
+      "section": "sshd",
+      "key": "KbdInteractiveAuthentication"
+    },
+    {
+      "host": "api-02",
+      "section": "sshd",
+      "key": "UsePAM"
+    },
+    {
+      "host": "api-02",
+      "section": "sshd",
+      "key": "PrintMotd"
+    },
+    {
+      "host": "api-02",
+      "section": "sshd",
+      "key": "AcceptEnv"
+    },
+    {
+      "host": "api-02",
+      "section": "sshd",
+      "key": "Subsystem"
+    },
+    {
+      "host": "api-02",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_forward"
+    },
+    {
+      "host": "api-02",
+      "section": "sysctl",
+      "key": "vm.swappiness"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "bash"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "ca-certificates"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "coreutils"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "cron"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "git"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "htop"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "iproute2"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "jq"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "less"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "logrotate"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "rsync"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "sudo"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "tmux"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "tzdata"
+    },
+    {
+      "host": "api-03",
+      "section": "packages",
+      "key": "vim-tiny"
+    },
+    {
+      "host": "api-03",
+      "section": "sshd",
+      "key": "Port"
+    },
+    {
+      "host": "api-03",
+      "section": "sshd",
+      "key": "KbdInteractiveAuthentication"
+    },
+    {
+      "host": "api-03",
+      "section": "sshd",
+      "key": "UsePAM"
+    },
+    {
+      "host": "api-03",
+      "section": "sshd",
+      "key": "PrintMotd"
+    },
+    {
+      "host": "api-03",
+      "section": "sshd",
+      "key": "AcceptEnv"
+    },
+    {
+      "host": "api-03",
+      "section": "sshd",
+      "key": "Subsystem"
+    },
+    {
+      "host": "api-03",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_forward"
+    },
+    {
+      "host": "api-03",
+      "section": "sysctl",
+      "key": "vm.swappiness"
+    },
+    {
+      "host": "api-04",
+      "section": "packages",
+      "key": "bash"
+    },
+    {
+      "host": "api-04",
+      "section": "packages",
+      "key": "ca-certificates"
+    },
+    {
+      "host": "api-04",
+      "section": "packages",
+      "key": "coreutils"
+    },
+    {
+      "host": "api-04",
+      "section": "packages",
+      "key": "cron"
+    },
+    {
+      "host": "api-04",
+      "section": "packages",
+      "key": "git"
+    },
+    {
+      "host": "api-04",
+      "section": "packages",
+      "key": "htop"
+    },
+    {
+      "host": "api-04",
+      "section": "packages",
+      "key": "iproute2"
+    },
+    {
+      "host": "api-04",
+      "section": "packages",
+      "key": "jq"
+    },
+    {
+      "host": "api-04",
+      "section": "packages",
+      "key": "less"
+    },
+    {
+      "host": "api-04",
+      "section": "packages",
+      "key": "logrotate"
+    },
+    {
+      "host": "api-04",
+      "section": "packages",
+      "key": "rsync"
+    },
+    {
+      "host": "api-04",
+      "section": "packages",
+      "key": "sudo"
+    },
+    {
+      "host": "api-04",
+      "section": "packages",
+      "key": "tzdata"
+    },
+    {
+      "host": "api-04",
+      "section": "packages",
+      "key": "vim-tiny"
+    },
+    {
+      "host": "api-04",
+      "section": "sshd",
+      "key": "Port"
+    },
+    {
+      "host": "api-04",
+      "section": "sshd",
+      "key": "KbdInteractiveAuthentication"
+    },
+    {
+      "host": "api-04",
+      "section": "sshd",
+      "key": "UsePAM"
+    },
+    {
+      "host": "api-04",
+      "section": "sshd",
+      "key": "PrintMotd"
+    },
+    {
+      "host": "api-04",
+      "section": "sshd",
+      "key": "AcceptEnv"
+    },
+    {
+      "host": "api-04",
+      "section": "sshd",
+      "key": "Subsystem"
+    },
+    {
+      "host": "api-04",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_forward"
+    },
+    {
+      "host": "api-04",
+      "section": "sysctl",
+      "key": "vm.swappiness"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "bash"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "ca-certificates"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "coreutils"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "cron"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "git"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "htop"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "iproute2"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "jq"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "less"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "logrotate"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "rsync"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "sudo"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "tzdata"
+    },
+    {
+      "host": "bastion-01",
+      "section": "packages",
+      "key": "vim-tiny"
+    },
+    {
+      "host": "bastion-01",
+      "section": "sshd",
+      "key": "Port"
+    },
+    {
+      "host": "bastion-01",
+      "section": "sshd",
+      "key": "KbdInteractiveAuthentication"
+    },
+    {
+      "host": "bastion-01",
+      "section": "sshd",
+      "key": "UsePAM"
+    },
+    {
+      "host": "bastion-01",
+      "section": "sshd",
+      "key": "PrintMotd"
+    },
+    {
+      "host": "bastion-01",
+      "section": "sshd",
+      "key": "AcceptEnv"
+    },
+    {
+      "host": "bastion-01",
+      "section": "sshd",
+      "key": "Subsystem"
+    },
+    {
+      "host": "bastion-01",
+      "section": "sysctl",
+      "key": "net.core.somaxconn"
+    },
+    {
+      "host": "bastion-01",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_forward"
+    },
+    {
+      "host": "bastion-01",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_local_port_range"
+    },
+    {
+      "host": "bastion-01",
+      "section": "sysctl",
+      "key": "vm.swappiness"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "bash"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "ca-certificates"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "coreutils"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "cron"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "git"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "htop"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "iproute2"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "jq"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "less"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "logrotate"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "ncdu"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "rsync"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "sudo"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "tzdata"
+    },
+    {
+      "host": "feed-01",
+      "section": "packages",
+      "key": "vim-tiny"
+    },
+    {
+      "host": "feed-01",
+      "section": "sshd",
+      "key": "Port"
+    },
+    {
+      "host": "feed-01",
+      "section": "sshd",
+      "key": "KbdInteractiveAuthentication"
+    },
+    {
+      "host": "feed-01",
+      "section": "sshd",
+      "key": "UsePAM"
+    },
+    {
+      "host": "feed-01",
+      "section": "sshd",
+      "key": "PrintMotd"
+    },
+    {
+      "host": "feed-01",
+      "section": "sshd",
+      "key": "AcceptEnv"
+    },
+    {
+      "host": "feed-01",
+      "section": "sshd",
+      "key": "Subsystem"
+    },
+    {
+      "host": "feed-01",
+      "section": "sysctl",
+      "key": "net.core.somaxconn"
+    },
+    {
+      "host": "feed-01",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_forward"
+    },
+    {
+      "host": "feed-01",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_local_port_range"
+    },
+    {
+      "host": "feed-01",
+      "section": "sysctl",
+      "key": "vm.swappiness"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "bash"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "ca-certificates"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "coreutils"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "cron"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "git"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "htop"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "iproute2"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "jq"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "less"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "logrotate"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "mailutils"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "nginx"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "python3.8"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "rsync"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "sudo"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "tzdata"
+    },
+    {
+      "host": "legacy-01",
+      "section": "packages",
+      "key": "vim-tiny"
+    },
+    {
+      "host": "legacy-01",
+      "section": "services",
+      "key": "cron"
+    },
+    {
+      "host": "legacy-01",
+      "section": "services",
+      "key": "legacy-api"
+    },
+    {
+      "host": "legacy-01",
+      "section": "services",
+      "key": "nginx"
+    },
+    {
+      "host": "legacy-01",
+      "section": "services",
+      "key": "rsyslog"
+    },
+    {
+      "host": "legacy-01",
+      "section": "services",
+      "key": "ssh"
+    },
+    {
+      "host": "legacy-01",
+      "section": "users",
+      "key": "kathavan"
+    },
+    {
+      "host": "legacy-01",
+      "section": "sshd",
+      "key": "Port"
+    },
+    {
+      "host": "legacy-01",
+      "section": "sshd",
+      "key": "KbdInteractiveAuthentication"
+    },
+    {
+      "host": "legacy-01",
+      "section": "sshd",
+      "key": "UsePAM"
+    },
+    {
+      "host": "legacy-01",
+      "section": "sshd",
+      "key": "PrintMotd"
+    },
+    {
+      "host": "legacy-01",
+      "section": "sshd",
+      "key": "AcceptEnv"
+    },
+    {
+      "host": "legacy-01",
+      "section": "sshd",
+      "key": "Subsystem"
+    },
+    {
+      "host": "legacy-01",
+      "section": "sysctl",
+      "key": "net.core.somaxconn"
+    },
+    {
+      "host": "legacy-01",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_forward"
+    },
+    {
+      "host": "legacy-01",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_local_port_range"
+    },
+    {
+      "host": "legacy-01",
+      "section": "sysctl",
+      "key": "vm.swappiness"
+    },
+    {
+      "host": "legacy-01",
+      "section": "cron",
+      "key": "kathavan"
+    },
+    {
+      "host": "legacy-01",
+      "section": "env",
+      "key": "app.env"
+    },
+    {
+      "host": "legacy-01",
+      "section": "files",
+      "key": "nginx/legacy.conf"
+    },
+    {
+      "host": "legacy-01",
+      "section": "files",
+      "key": "systemd/legacy-api.service"
+    },
+    {
+      "host": "tx-01",
+      "section": "packages",
+      "key": "bash"
+    },
+    {
+      "host": "tx-01",
+      "section": "packages",
+      "key": "ca-certificates"
+    },
+    {
+      "host": "tx-01",
+      "section": "packages",
+      "key": "coreutils"
+    },
+    {
+      "host": "tx-01",
+      "section": "packages",
+      "key": "cron"
+    },
+    {
+      "host": "tx-01",
+      "section": "packages",
+      "key": "git"
+    },
+    {
+      "host": "tx-01",
+      "section": "packages",
+      "key": "htop"
+    },
+    {
+      "host": "tx-01",
+      "section": "packages",
+      "key": "iproute2"
+    },
+    {
+      "host": "tx-01",
+      "section": "packages",
+      "key": "jq"
+    },
+    {
+      "host": "tx-01",
+      "section": "packages",
+      "key": "less"
+    },
+    {
+      "host": "tx-01",
+      "section": "packages",
+      "key": "logrotate"
+    },
+    {
+      "host": "tx-01",
+      "section": "packages",
+      "key": "rsync"
+    },
+    {
+      "host": "tx-01",
+      "section": "packages",
+      "key": "sudo"
+    },
+    {
+      "host": "tx-01",
+      "section": "packages",
+      "key": "tzdata"
+    },
+    {
+      "host": "tx-01",
+      "section": "packages",
+      "key": "vim-tiny"
+    },
+    {
+      "host": "tx-01",
+      "section": "sshd",
+      "key": "Port"
+    },
+    {
+      "host": "tx-01",
+      "section": "sshd",
+      "key": "KbdInteractiveAuthentication"
+    },
+    {
+      "host": "tx-01",
+      "section": "sshd",
+      "key": "UsePAM"
+    },
+    {
+      "host": "tx-01",
+      "section": "sshd",
+      "key": "PrintMotd"
+    },
+    {
+      "host": "tx-01",
+      "section": "sshd",
+      "key": "AcceptEnv"
+    },
+    {
+      "host": "tx-01",
+      "section": "sshd",
+      "key": "Subsystem"
+    },
+    {
+      "host": "tx-01",
+      "section": "sysctl",
+      "key": "net.core.somaxconn"
+    },
+    {
+      "host": "tx-01",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_forward"
+    },
+    {
+      "host": "tx-01",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_local_port_range"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "bash"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "ca-certificates"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "coreutils"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "cron"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "git"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "htop"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "iproute2"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "jq"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "less"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "logrotate"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "rsync"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "sudo"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "tzdata"
+    },
+    {
+      "host": "tx-02",
+      "section": "packages",
+      "key": "vim-tiny"
+    },
+    {
+      "host": "tx-02",
+      "section": "sshd",
+      "key": "Port"
+    },
+    {
+      "host": "tx-02",
+      "section": "sshd",
+      "key": "KbdInteractiveAuthentication"
+    },
+    {
+      "host": "tx-02",
+      "section": "sshd",
+      "key": "UsePAM"
+    },
+    {
+      "host": "tx-02",
+      "section": "sshd",
+      "key": "PrintMotd"
+    },
+    {
+      "host": "tx-02",
+      "section": "sshd",
+      "key": "AcceptEnv"
+    },
+    {
+      "host": "tx-02",
+      "section": "sshd",
+      "key": "Subsystem"
+    },
+    {
+      "host": "tx-02",
+      "section": "sysctl",
+      "key": "net.core.somaxconn"
+    },
+    {
+      "host": "tx-02",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_forward"
+    },
+    {
+      "host": "tx-02",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_local_port_range"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "bash"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "ca-certificates"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "coreutils"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "cron"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "git"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "htop"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "iproute2"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "jq"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "less"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "logrotate"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "rsync"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "sudo"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "tzdata"
+    },
+    {
+      "host": "tx-03",
+      "section": "packages",
+      "key": "vim-tiny"
+    },
+    {
+      "host": "tx-03",
+      "section": "sshd",
+      "key": "Port"
+    },
+    {
+      "host": "tx-03",
+      "section": "sshd",
+      "key": "KbdInteractiveAuthentication"
+    },
+    {
+      "host": "tx-03",
+      "section": "sshd",
+      "key": "UsePAM"
+    },
+    {
+      "host": "tx-03",
+      "section": "sshd",
+      "key": "PrintMotd"
+    },
+    {
+      "host": "tx-03",
+      "section": "sshd",
+      "key": "AcceptEnv"
+    },
+    {
+      "host": "tx-03",
+      "section": "sshd",
+      "key": "Subsystem"
+    },
+    {
+      "host": "tx-03",
+      "section": "sysctl",
+      "key": "net.core.somaxconn"
+    },
+    {
+      "host": "tx-03",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_forward"
+    },
+    {
+      "host": "tx-03",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_local_port_range"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "bash"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "ca-certificates"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "coreutils"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "cron"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "git"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "htop"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "iproute2"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "jq"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "less"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "logrotate"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "rsync"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "strace"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "sudo"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "tcpdump"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "tzdata"
+    },
+    {
+      "host": "tx-04",
+      "section": "packages",
+      "key": "vim-tiny"
+    },
+    {
+      "host": "tx-04",
+      "section": "sshd",
+      "key": "Port"
+    },
+    {
+      "host": "tx-04",
+      "section": "sshd",
+      "key": "KbdInteractiveAuthentication"
+    },
+    {
+      "host": "tx-04",
+      "section": "sshd",
+      "key": "UsePAM"
+    },
+    {
+      "host": "tx-04",
+      "section": "sshd",
+      "key": "PrintMotd"
+    },
+    {
+      "host": "tx-04",
+      "section": "sshd",
+      "key": "AcceptEnv"
+    },
+    {
+      "host": "tx-04",
+      "section": "sshd",
+      "key": "Subsystem"
+    },
+    {
+      "host": "tx-04",
+      "section": "sysctl",
+      "key": "net.core.somaxconn"
+    },
+    {
+      "host": "tx-04",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_forward"
+    },
+    {
+      "host": "tx-04",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_local_port_range"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "bash"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "ca-certificates"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "coreutils"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "cron"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "git"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "htop"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "iproute2"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "jq"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "less"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "logrotate"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "rsync"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "sudo"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "tzdata"
+    },
+    {
+      "host": "tx-05",
+      "section": "packages",
+      "key": "vim-tiny"
+    },
+    {
+      "host": "tx-05",
+      "section": "sshd",
+      "key": "Port"
+    },
+    {
+      "host": "tx-05",
+      "section": "sshd",
+      "key": "KbdInteractiveAuthentication"
+    },
+    {
+      "host": "tx-05",
+      "section": "sshd",
+      "key": "UsePAM"
+    },
+    {
+      "host": "tx-05",
+      "section": "sshd",
+      "key": "PrintMotd"
+    },
+    {
+      "host": "tx-05",
+      "section": "sshd",
+      "key": "AcceptEnv"
+    },
+    {
+      "host": "tx-05",
+      "section": "sshd",
+      "key": "Subsystem"
+    },
+    {
+      "host": "tx-05",
+      "section": "sysctl",
+      "key": "net.core.somaxconn"
+    },
+    {
+      "host": "tx-05",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_forward"
+    },
+    {
+      "host": "tx-05",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_local_port_range"
+    },
+    {
+      "host": "web-01",
+      "section": "packages",
+      "key": "bash"
+    },
+    {
+      "host": "web-01",
+      "section": "packages",
+      "key": "ca-certificates"
+    },
+    {
+      "host": "web-01",
+      "section": "packages",
+      "key": "coreutils"
+    },
+    {
+      "host": "web-01",
+      "section": "packages",
+      "key": "cron"
+    },
+    {
+      "host": "web-01",
+      "section": "packages",
+      "key": "git"
+    },
+    {
+      "host": "web-01",
+      "section": "packages",
+      "key": "htop"
+    },
+    {
+      "host": "web-01",
+      "section": "packages",
+      "key": "iproute2"
+    },
+    {
+      "host": "web-01",
+      "section": "packages",
+      "key": "jq"
+    },
+    {
+      "host": "web-01",
+      "section": "packages",
+      "key": "less"
+    },
+    {
+      "host": "web-01",
+      "section": "packages",
+      "key": "logrotate"
+    },
+    {
+      "host": "web-01",
+      "section": "packages",
+      "key": "rsync"
+    },
+    {
+      "host": "web-01",
+      "section": "packages",
+      "key": "sudo"
+    },
+    {
+      "host": "web-01",
+      "section": "packages",
+      "key": "tzdata"
+    },
+    {
+      "host": "web-01",
+      "section": "packages",
+      "key": "vim-tiny"
+    },
+    {
+      "host": "web-01",
+      "section": "sshd",
+      "key": "Port"
+    },
+    {
+      "host": "web-01",
+      "section": "sshd",
+      "key": "KbdInteractiveAuthentication"
+    },
+    {
+      "host": "web-01",
+      "section": "sshd",
+      "key": "UsePAM"
+    },
+    {
+      "host": "web-01",
+      "section": "sshd",
+      "key": "PrintMotd"
+    },
+    {
+      "host": "web-01",
+      "section": "sshd",
+      "key": "AcceptEnv"
+    },
+    {
+      "host": "web-01",
+      "section": "sshd",
+      "key": "Subsystem"
+    },
+    {
+      "host": "web-01",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_forward"
+    },
+    {
+      "host": "web-01",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_local_port_range"
+    },
+    {
+      "host": "web-01",
+      "section": "sysctl",
+      "key": "vm.swappiness"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "bash"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "ca-certificates"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "coreutils"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "cron"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "git"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "htop"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "iproute2"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "jq"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "less"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "logrotate"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "rsync"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "sudo"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "tzdata"
+    },
+    {
+      "host": "web-02",
+      "section": "packages",
+      "key": "vim-tiny"
+    },
+    {
+      "host": "web-02",
+      "section": "sshd",
+      "key": "Port"
+    },
+    {
+      "host": "web-02",
+      "section": "sshd",
+      "key": "KbdInteractiveAuthentication"
+    },
+    {
+      "host": "web-02",
+      "section": "sshd",
+      "key": "UsePAM"
+    },
+    {
+      "host": "web-02",
+      "section": "sshd",
+      "key": "PrintMotd"
+    },
+    {
+      "host": "web-02",
+      "section": "sshd",
+      "key": "AcceptEnv"
+    },
+    {
+      "host": "web-02",
+      "section": "sshd",
+      "key": "Subsystem"
+    },
+    {
+      "host": "web-02",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_forward"
+    },
+    {
+      "host": "web-02",
+      "section": "sysctl",
+      "key": "net.ipv4.ip_local_port_range"
+    },
+    {
+      "host": "web-02",
+      "section": "sysctl",
+      "key": "vm.swappiness"
+    }
+  ],
+  "warnings": []
+}

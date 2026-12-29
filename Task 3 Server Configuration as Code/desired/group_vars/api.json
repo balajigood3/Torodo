@@ -1,0 +1,42 @@
+{
+  "packages": {
+    "nginx": "1.18.0-6ubuntu14.5",
+    "python3.10": "3.10.12-1~22.04.7"
+  },
+  "services": {
+    "nginx": "running",
+    "kathavan-api": "running"
+  },
+  "sysctl": {
+    "net.core.somaxconn": "8192",
+    "net.ipv4.ip_local_port_range": "10240 65000"
+  },
+  "users": {
+    "kathavan": {
+      "uid": 1100,
+      "groups": [
+        "kathavan"
+      ],
+      "shell": "/usr/sbin/nologin"
+    }
+  },
+  "cron": {
+    "kathavan": []
+  },
+  "env": {
+    "app.env": {
+      "APP_ENV": "production",
+      "LOG_LEVEL": "info",
+      "DB_HOST": "db-primary.kathavan.internal",
+      "DB_POOL_SIZE": "{{ DB_POOL_SIZE }}",
+      "WEB_CONCURRENCY": "{{ WEB_CONCURRENCY }}",
+      "CACHE_URL": "redis://cache-01.kathavan.internal:6379/0",
+      "UPSTREAM_TIMEOUT_S": "10",
+      "FEATURE_NEW_PLAYER": "true"
+    }
+  },
+  "files": {
+    "nginx/kathavan.conf": "nginx-api.conf.tmpl",
+    "systemd/kathavan-api.service": "kathavan-api.service.tmpl"
+  }
+}

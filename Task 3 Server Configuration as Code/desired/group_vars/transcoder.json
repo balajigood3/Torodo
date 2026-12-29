@@ -1,0 +1,38 @@
+{
+  "packages": {
+    "ffmpeg": "7:4.4.2-0ubuntu0.22.04.1",
+    "python3.10": "3.10.12-1~22.04.7"
+  },
+  "services": {
+    "transcoder": "running"
+  },
+  "users": {
+    "kathavan": {
+      "uid": 1100,
+      "groups": [
+        "kathavan"
+      ],
+      "shell": "/usr/sbin/nologin"
+    }
+  },
+  "cron": {
+    "kathavan": [
+      "17 3 * * * /opt/transcoder/bin/clean-tmp --older-than 6h"
+    ]
+  },
+  "env": {
+    "transcoder.env": {
+      "TX_WORKERS": "{{ TX_WORKERS }}",
+      "TX_TMP_DIR": "/var/lib/transcoder/tmp",
+      "FFMPEG_THREADS": "2",
+      "QUEUE_URL": "redis://cache-01.kathavan.internal:6379/2",
+      "OUTPUT_BUCKET": "kathavan-renditions-prod"
+    }
+  },
+  "files": {
+    "systemd/transcoder.service": "transcoder.service.tmpl"
+  },
+  "sysctl": {
+    "vm.swappiness": "60"
+  }
+}

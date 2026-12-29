@@ -1,0 +1,70 @@
+
+api-01  (groups: all, jammy, api)
+  - users     sanjib                                   {"uid": 1104, "groups": ["adm", "sudo"], "s... -> absent
+  ~ sshd      MaxAuthTries                             6 -> 3
+  ~ sshd      X11Forwarding                            yes -> no
+
+api-02  (groups: all, jammy, api)
+  - users     sanjib                                   {"uid": 1104, "groups": ["adm", "sudo"], "s... -> absent
+  - cron      kathavan: */15 * * * * /opt/feed-sync... */15 * * * * /opt/feed-sync/bin/sync --all ... -> absent
+  - cron      kathavan: 30 2 * * * /opt/feed-sync/b... 30 2 * * * /opt/feed-sync/bin/prune --days 30 -> absent
+  ~ env       app.env: UPSTREAM_TIMEOUT_S              30 -> 10
+  ~ files     nginx/kathavan.conf                      sha256:9c76fe06ee46 -> from templates/nginx-api.conf.tmpl
+
+api-03  (groups: all, jammy, api)
+  ~ timezone  timezone                                 Asia/Kolkata -> Etc/UTC
+  ~ env       app.env: LOG_LEVEL                       debug -> info
+
+api-04  (groups: all, jammy, api)
+  ~ users     kathavan                                 {"shell": "/bin/bash"} -> {"shell": "/usr/sbin/nologin"}
+  ~ env       app.env: FEATURE_NEW_PLAYER              false -> true
+  ~ files     systemd/kathavan-api.service             sha256:c16bed831e12 -> from templates/kathavan-api.service.tmpl
+
+bastion-01  (groups: all, jammy, bastion)
+  ~ packages  openssh-server                           1:8.9p1-3ubuntu0.6 -> 1:8.9p1-3ubuntu0.11
+  - users     sanjib                                   {"uid": 1104, "groups": ["adm", "sudo"], "s... -> absent
+
+feed-01  (groups: all, jammy, feed)
+  + packages  prometheus-node-exporter                 (missing) -> 1.3.1-1ubuntu0.22.04.2
+  ~ services  chrony                                   stopped -> running
+  + services  prometheus-node-exporter                 (missing) -> running
+
+legacy-01  (groups: focal, legacy)
+  - packages  telnetd                                  0.17-41.2build1 -> absent
+  ~ sshd      PermitRootLogin                          yes -> no
+
+tx-01  (groups: all, jammy, transcoder)
+  - users     vendor-tmp                               {"uid": 1205, "groups": ["sudo"], "shell": ... -> absent
+  ~ sysctl    vm.swappiness                            10 -> 60
+
+tx-02  (groups: all, jammy, transcoder)
+  ~ packages  openssl                                  3.0.2-0ubuntu1.16 -> 3.0.2-0ubuntu1.19
+  - users     vendor-tmp                               {"uid": 1205, "groups": ["sudo"], "shell": ... -> absent
+  ~ sysctl    vm.swappiness                            10 -> 60
+  ~ env       transcoder.env: TX_WORKERS               8 -> 3
+
+tx-03  (groups: all, jammy, transcoder)
+  ~ packages  openssl                                  3.0.2-0ubuntu1.16 -> 3.0.2-0ubuntu1.19
+  ~ sshd      PasswordAuthentication                   yes -> no
+
+tx-04  (groups: all, jammy, transcoder)
+  ~ sysctl    kernel.randomize_va_space                0 -> 2
+  ~ sysctl    vm.swappiness                            10 -> 60
+
+tx-05  (groups: all, jammy, transcoder)
+  ~ timezone  timezone                                 Asia/Kolkata -> Etc/UTC
+  + packages  unattended-upgrades                      (missing) -> 2.8ubuntu1
+  + services  unattended-upgrades                      (missing) -> running
+  ~ env       transcoder.env: TX_TMP_DIR               /tmp/tx -> /var/lib/transcoder/tmp
+
+web-01  (groups: all, jammy, web)
+  ~ sysctl    net.ipv4.tcp_syncookies                  0 -> 1
+
+web-02  (groups: all, jammy, web)
+  - packages  apache2                                  2.4.52-1ubuntu4.12 -> absent
+  ~ packages  openssl                                  3.0.2-0ubuntu1.16 -> 3.0.2-0ubuntu1.19
+  - services  apache2                                  running -> absent
+  ~ sshd      PasswordAuthentication                   yes -> no
+  ~ files     nginx/kathavan-web.conf                  sha256:f8d2b3fea24a -> from templates/nginx-web.conf.tmpl
+
+Plan: 4 to add, 26 to change, 10 to remove on 14 of 14 hosts. 339 unmanaged items (use --show-unmanaged to list them).

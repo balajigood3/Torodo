@@ -1,0 +1,83 @@
+{
+  "packages": {
+    "openssh-server": "1:8.2p1-4ubuntu0.11",
+    "openssl": "1.1.1f-1ubuntu2.23",
+    "chrony": "3.5-6ubuntu6.2",
+    "unattended-upgrades": "2.3ubuntu0.3",
+    "prometheus-node-exporter": "0.18.1+ds-2",
+    "rsyslog": "8.2001.0-1ubuntu1.3",
+    "curl": "7.68.0-1ubuntu2.24",
+    "telnetd": "absent",
+    "rsh-server": "absent"
+  },
+  "services": {
+    "unattended-upgrades": "running",
+    "chrony": "running",
+    "prometheus-node-exporter": "running"
+  },
+  "timezone": "Asia/Kolkata",
+  "sshd": {
+    "PermitRootLogin": "no",
+    "PasswordAuthentication": "no",
+    "PubkeyAuthentication": "yes",
+    "X11Forwarding": "no",
+    "MaxAuthTries": "3",
+    "AllowTcpForwarding": "no",
+    "ClientAliveInterval": "300",
+    "ClientAliveCountMax": "2"
+  },
+  "sysctl": {
+    "net.ipv4.tcp_syncookies": "1",
+    "kernel.randomize_va_space": "2",
+    "fs.file-max": "2097152",
+    "net.ipv4.conf.all.accept_redirects": "0"
+  },
+  "users": {
+    "ubuntu": {
+      "uid": 1000,
+      "groups": [
+        "adm",
+        "sudo",
+        "ubuntu"
+      ],
+      "shell": "/bin/bash"
+    },
+    "deploy": {
+      "uid": 1001,
+      "groups": [
+        "deploy"
+      ],
+      "shell": "/bin/bash"
+    },
+    "nodeexp": {
+      "uid": 998,
+      "groups": [
+        "nodeexp"
+      ],
+      "shell": "/usr/sbin/nologin"
+    },
+    "debasish": {
+      "uid": 1101,
+      "groups": [
+        "adm",
+        "sudo"
+      ],
+      "shell": "/bin/bash"
+    },
+    "lipsa": {
+      "uid": 1102,
+      "groups": [
+        "adm"
+      ],
+      "shell": "/bin/bash"
+    },
+    "farhan": {
+      "uid": 1103,
+      "groups": [
+        "adm",
+        "sudo"
+      ],
+      "shell": "/bin/bash"
+    }
+  }
+}

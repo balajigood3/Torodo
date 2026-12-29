@@ -1,0 +1,6 @@
+{
+  "vars": {
+    "TX_WORKERS": 7,
+    "MEMORY_MAX": "14G"
+  }
+}

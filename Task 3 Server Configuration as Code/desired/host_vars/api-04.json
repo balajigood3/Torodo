@@ -1,0 +1,7 @@
+{
+  "vars": {
+    "DB_POOL_SIZE": 16,
+    "WEB_CONCURRENCY": 17,
+    "upstream_timeout_s": 10
+  }
+}
