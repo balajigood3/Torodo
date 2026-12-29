@@ -1,0 +1,11 @@
+# Listener output — evidence status
+
+The supplied kit's listener requires a running local service and runs at the requested rate. No listener run or Docker/nginx rolling replacement has been executed in this deliverable environment. Therefore before/after error counts are **NOT MEASURED**, not zero.
+
+Run locally:
+1. Terminal A: `python app/v2/app.py` (set DB_PATH to a writable local file).
+2. Terminal B: `python tools/listeners.py http://localhost:8080 --seconds 60 --rate 20`.
+3. Stop the app during the run to measure interruption failures; restart and record the exact JSON output.
+4. For zero-downtime exercise, start `docker compose up -d --build`, run the supplied listener against nginx, replace one replica at a time and capture the terminal output here.
+
+Do not submit invented listener counts. Attach the actual stdout from your machine after running these steps.

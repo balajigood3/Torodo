@@ -1,0 +1,6 @@
+FROM python:latest
+COPY . /app
+WORKDIR /app/v1
+RUN apt-get update && apt-get install -y vim curl git build-essential
+ENV ADMIN_TOKEN=change-me-please
+CMD python app.py
