@@ -1,0 +1,11 @@
+{
+  "_note": "Your rollout plan. The judge settings live in 'judge'. tools/backtest.py and the controller both read this file.",
+  "steps": [
+    {"weight": 5, "minutes": 3},
+    {"weight": 25, "minutes": 5},
+    {"weight": 50, "minutes": 5}
+  ],
+  "sample_seconds": 60,
+  "max_extra_samples": 3,
+  "judge": {}
+}

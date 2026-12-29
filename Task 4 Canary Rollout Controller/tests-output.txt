@@ -1,0 +1,72 @@
+[07:45:16] start {"release": "test", "plan": {"steps": [{"weight": 5, "minutes": 1}], "sample_seconds": 1, "max_extra_samples": 0, "judge": {}}, "router": "http://127.0.0.1:8080
+[07:45:16] weight {"step": 0, "weight": 5}
+[07:45:16] weight {"step": 0, "weight": 0}
+[07:45:16] abort {"step": 0, "reason": "KeyboardInterrupt: "}
+[07:45:16] end {"outcome": "aborted"}
+[07:45:16] start {"release": "test", "plan": {"steps": [{"weight": 5, "minutes": 1}], "sample_seconds": 1, "max_extra_samples": 0, "judge": {}}, "router": "http://127.0.0.1:8080
+[07:45:16] weight {"step": 0, "weight": 5}
+[07:45:16] check {"step": 0, "weight": 5, "minute_in_step": 1, "status": "wait", "reasons": ["warm-up sample; no decision yet"], "canary_requests": 0, "baseline_requests": 0}
+[07:45:16] weight {"step": 0, "weight": 0}
+[07:45:16] rollback {"step": 0, "reason": "inconclusive: no passing verdict after planned and extra samples"}
+[07:45:16] end {"outcome": "rolled_back"}
+[07:45:16] start {"release": "test", "plan": {"steps": [{"weight": 5, "minutes": 1}], "sample_seconds": 1, "max_extra_samples": 0, "judge": {}}, "router": "http://127.0.0.1:8080
+[07:45:16] weight {"step": 0, "weight": 5}
+[07:45:16] check {"step": 0, "weight": 5, "minute_in_step": 1, "status": "pass", "reasons": ["healthy"], "canary_requests": 250, "baseline_requests": 250}
+[07:45:16] weight {"step": 1, "weight": 100}
+[07:45:16] promote {"release": "test"}
+[07:45:16] end {"outcome": "promoted"}
+[07:45:16] start {"release": "test", "plan": {"steps": [{"weight": 5, "minutes": 1}], "sample_seconds": 1, "max_extra_samples": 0, "judge": {}}, "router": "http://127.0.0.1:8080
+[07:45:16] weight {"step": 0, "weight": 0}
+[07:45:16] abort {"step": 0, "reason": "ValueError: cannot parse metrics line 1: bad metrics line"}
+[07:45:16] end {"outcome": "aborted"}
+[07:45:16] start {"release": "test", "plan": {"steps": [], "sample_seconds": 1, "max_extra_samples": 0, "judge": {}}, "router": "http://127.0.0.1:8080"}
+[07:45:16] weight {"step": 0, "weight": 100}
+[07:45:16] promote {"release": "test"}
+[07:45:16] end {"outcome": "promoted"}
+Spreadsheet runtime warmup failed during python startup
+Traceback (most recent call last):
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/patches/warm_spreadsheet_runtime_on_startup.py", line 26, in warm_spreadsheet_runtime_on_startup
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 785, in warm_spreadsheet_runtime
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 718, in _warm_feature_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/spreadsheet_warmup.py", line 509, in _warm_drawing_and_image_flows
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/generated/interface/models.py", line 32861, in bring_to_front
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/remote.py", line 764, in __call__
+  File "/tmp/tmp.QlpUkOUI9D/artifact_tool_v2-2.8.66/artifact_tool/rpc/client.py", line 175, in call
+artifact_tool.rpc.client.RemoteError: Element ordering requires an owning element collection.
+test_keyboard_interrupt_aborts_and_resets (tests.test_controller.ControllerTests.test_keyboard_interrupt_aborts_and_resets) ... ok
+test_plan_weight_is_applied_before_sampling (tests.test_controller.ControllerTests.test_plan_weight_is_applied_before_sampling) ... ok
+test_sampled_rollout_initializes_minute_and_shared_samples (tests.test_controller.ControllerTests.test_sampled_rollout_initializes_minute_and_shared_samples) ... ok
+test_unexpected_router_error_aborts_and_resets (tests.test_controller.ControllerTests.test_unexpected_router_error_aborts_and_resets) ... ok
+test_zero_steps_promotes (tests.test_controller.ControllerTests.test_zero_steps_promotes) ... ok
+test_expected_4xx_change_is_not_flagged (tests.test_judge.JudgeTests.test_expected_4xx_change_is_not_flagged) ... ok
+test_healthy_sample_passes (tests.test_judge.JudgeTests.test_healthy_sample_passes) ... ok
+test_warmup_waits (tests.test_judge.JudgeTests.test_warmup_waits) ... ok
+test_bad_line (tests.test_promparse.ParseTests.test_bad_line) ... ok
+test_counter_with_labels (tests.test_promparse.ParseTests.test_counter_with_labels) ... ok
+test_gauge_without_labels (tests.test_promparse.ParseTests.test_gauge_without_labels) ... ok
+test_inf_label (tests.test_promparse.ParseTests.test_inf_label) ... ok
+test_label_order_does_not_matter (tests.test_promparse.ParseTests.test_label_order_does_not_matter) ... ok
+test_buckets_add_up (tests.test_promparse.SampleTests.test_buckets_add_up) ... ok
+test_counter_going_down_is_detected (tests.test_promparse.SampleTests.test_counter_going_down_is_detected) ... ok
+test_difference_matches_expected (tests.test_promparse.SampleTests.test_difference_matches_expected) ... ok
+test_restart_is_detected (tests.test_promparse.SampleTests.test_restart_is_detected) ... ok
+test_does_not_stop_when_rate_is_not_more_than_double (tests.test_simple_rule.SimpleRuleTests.test_does_not_stop_when_rate_is_not_more_than_double) ... ok
+test_does_not_stop_when_volume_is_below_minimum (tests.test_simple_rule.SimpleRuleTests.test_does_not_stop_when_volume_is_below_minimum) ... ok
+test_stops_when_rate_more_than_double_and_volume_met (tests.test_simple_rule.SimpleRuleTests.test_stops_when_rate_more_than_double_and_volume_met) ... ok
+test_bad_q (tests.test_stats.PercentileTests.test_bad_q) ... ok
+test_empty (tests.test_stats.PercentileTests.test_empty) ... ok
+test_first_bucket_starts_at_zero (tests.test_stats.PercentileTests.test_first_bucket_starts_at_zero) ... ok
+test_open_last_bucket (tests.test_stats.PercentileTests.test_open_last_bucket) ... ok
+test_single_bucket_middle (tests.test_stats.PercentileTests.test_single_bucket_middle) ... ok
+test_skips_empty_buckets (tests.test_stats.PercentileTests.test_skips_empty_buckets) ... ok
+test_spread_over_buckets (tests.test_stats.PercentileTests.test_spread_over_buckets) ... ok
+test_degenerate (tests.test_stats.ProportionZTests.test_degenerate) ... ok
+test_equal_rates_is_zero (tests.test_stats.ProportionZTests.test_equal_rates_is_zero) ... ok
+test_known_value (tests.test_stats.ProportionZTests.test_known_value) ... ok
+test_sign (tests.test_stats.ProportionZTests.test_sign) ... ok
+test_share (tests.test_stats.ShareAboveTests.test_share) ... ok
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.071s
+
+OK

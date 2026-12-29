@@ -1,0 +1,16 @@
+{
+  "_note": "Share of requests per route and per client app. Matches production in November 2026 (fictional).",
+  "routes": {
+    "/v1/catalogue": 0.35,
+    "/v1/search": 0.20,
+    "/v1/playback": 0.30,
+    "/v1/auth/refresh": 0.10,
+    "/v1/upload": 0.05
+  },
+  "clients": {
+    "android": 0.60,
+    "ios": 0.20,
+    "web": 0.20
+  },
+  "search_words": ["ghost", "monsoon", "history", "kids", "detective", "folk", "science", "railway", "bedtime", "food"]
+}

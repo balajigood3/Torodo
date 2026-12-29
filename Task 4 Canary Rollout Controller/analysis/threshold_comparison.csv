@@ -1,0 +1,5 @@
+variant,ratio_limit,minimum_canary_requests,minimum_baseline_requests,minimum_absolute_rate_uplift,bad_caught,bad_missed,good_false_rollbacks,good_correctly_allowed
+A_2x_200,2.0,200,0,0.0,9,1,27,3
+B_1_5x_200,1.5,200,0,0.0,9,1,27,3
+C_2x_300,2.0,300,0,0.0,9,1,27,3
+D_2x_200_plus_0_5pp,2.0,200,0,0.005,5,5,1,29

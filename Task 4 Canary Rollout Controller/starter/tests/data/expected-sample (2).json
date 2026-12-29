@@ -1,0 +1,62 @@
+{
+  "baseline /v1/search": {
+    "requests": 37,
+    "errors_5xx": 2,
+    "errors_4xx": 0,
+    "buckets": [
+      0,
+      6,
+      13,
+      17,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  "baseline /v1/playback": {
+    "requests": 70,
+    "errors_5xx": 0,
+    "errors_4xx": 4,
+    "buckets": [
+      1,
+      15,
+      23,
+      29,
+      2,
+      0,
+      0,
+      0
+    ]
+  },
+  "canary /v1/search": {
+    "requests": 17,
+    "errors_5xx": 0,
+    "errors_4xx": 1,
+    "buckets": [
+      0,
+      1,
+      6,
+      8,
+      2,
+      0,
+      0,
+      0
+    ]
+  },
+  "canary /v1/playback": {
+    "requests": 25,
+    "errors_5xx": 0,
+    "errors_4xx": 1,
+    "buckets": [
+      1,
+      5,
+      7,
+      12,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}
