@@ -1,0 +1,91 @@
+PASS aggregate is /14 private RFC1918
+PASS aggregate avoids every normalized existing network
+PASS 16 existing network IDs preserved
+PASS exactly four VPCs
+PASS VPC names and regions correct
+PASS prod VPC is /16
+PASS dr VPC is /16
+PASS staging VPC size allowed
+PASS shared VPC size allowed
+PASS all VPCs inside aggregate
+PASS VPCs do not overlap
+PASS prod-public-a proper subnet within VPC and tier
+PASS prod-public-b proper subnet within VPC and tier
+PASS prod-public-c proper subnet within VPC and tier
+PASS prod-app-a proper subnet within VPC and tier
+PASS prod-app-b proper subnet within VPC and tier
+PASS prod-app-c proper subnet within VPC and tier
+PASS prod-data-a proper subnet within VPC and tier
+PASS prod-data-b proper subnet within VPC and tier
+PASS prod-data-c proper subnet within VPC and tier
+PASS dr-public-a proper subnet within VPC and tier
+PASS dr-public-b proper subnet within VPC and tier
+PASS dr-app-a proper subnet within VPC and tier
+PASS dr-app-b proper subnet within VPC and tier
+PASS dr-data-a proper subnet within VPC and tier
+PASS dr-data-b proper subnet within VPC and tier
+PASS staging-public-a proper subnet within VPC and tier
+PASS staging-public-b proper subnet within VPC and tier
+PASS staging-app-a proper subnet within VPC and tier
+PASS staging-app-b proper subnet within VPC and tier
+PASS staging-data-a proper subnet within VPC and tier
+PASS staging-data-b proper subnet within VPC and tier
+PASS shared-public-a proper subnet within VPC and tier
+PASS shared-public-b proper subnet within VPC and tier
+PASS shared-vpn-a proper subnet within VPC and tier
+PASS shared-vpn-b proper subnet within VPC and tier
+PASS shared-tools-a proper subnet within VPC and tier
+PASS shared-tools-b proper subnet within VPC and tier
+PASS 27 unique subnets
+PASS 12 tier blocks
+PASS subnets do not overlap
+PASS prod-public-a meets 130% usable capacity
+PASS prod-public-b meets 130% usable capacity
+PASS prod-public-c meets 130% usable capacity
+PASS prod-app-a meets 130% usable capacity
+PASS prod-app-b meets 130% usable capacity
+PASS prod-app-c meets 130% usable capacity
+PASS prod-data-a meets 130% usable capacity
+PASS prod-data-b meets 130% usable capacity
+PASS prod-data-c meets 130% usable capacity
+PASS dr-public-a meets 130% usable capacity
+PASS dr-public-b meets 130% usable capacity
+PASS dr-app-a meets 130% usable capacity
+PASS dr-app-b meets 130% usable capacity
+PASS dr-data-a meets 130% usable capacity
+PASS dr-data-b meets 130% usable capacity
+PASS staging-public-a meets 130% usable capacity
+PASS staging-public-b meets 130% usable capacity
+PASS staging-app-a meets 130% usable capacity
+PASS staging-app-b meets 130% usable capacity
+PASS staging-data-a meets 130% usable capacity
+PASS staging-data-b meets 130% usable capacity
+PASS shared-public-a meets 130% usable capacity
+PASS shared-public-b meets 130% usable capacity
+PASS shared-vpn-a meets 130% usable capacity
+PASS shared-vpn-b meets 130% usable capacity
+PASS shared-tools-a meets 130% usable capacity
+PASS shared-tools-b meets 130% usable capacity
+PASS every subnet has exactly one route table
+PASS prod public uses IGW
+PASS prod app uses same-zone NAT
+PASS prod data has no internet route
+PASS prod app office route via TGW
+PASS prod app venue route via TGW
+PASS prod payments route via private link only
+PASS staging app has no private payments path
+PASS prod and DR data replication only
+PASS prod app cannot use peering to DR data
+PASS prod data cannot reach DR app
+PASS staging app blocked from prod and DR
+PASS shared tools reaches prod, DR and staging via TGW
+PASS prod and staging app reach shared tools via TGW
+PASS DR public uses IGW and DR app same-zone NAT
+PASS DR app office route via TGW
+PASS staging app internet uses NAT
+PASS staging data has no internet route
+PASS prod data staff VPN route via TGW
+PASS shared VPN Pune route via TGW
+PASS shared tools internet via NAT
+PASS shared public internet via IGW
+90 PASS, 0 FAIL
